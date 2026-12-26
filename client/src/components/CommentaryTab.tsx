@@ -54,11 +54,14 @@ function getBallPill(ball: BallEvent): { label: string; classes: string } {
 export function CommentaryTab({ balls, scoreboard, inningsSummaries }: Props) {
   const [scorecardOpen, setScorecardOpen] = useState(true);
   const recentBalls = [...balls].reverse().slice(0, 40);
+  const visibleSummaries = [...inningsSummaries]
+  .filter((s) => s.bullets.some((b) => b.trim().length > 0))
+  .sort((a, b) => a.innings - b.innings);
 
   return (
     <div className="space-y-3">
       {/* AI Innings Summary Banner */}
-      {inningsSummaries.map((summary) => (
+      {visibleSummaries.map((summary) => (
         <div
           key={summary.innings}
           className="rounded-2xl bg-gradient-to-br from-emerald-950/70 to-[#131A2A] border border-emerald-500/35 p-3.5"
