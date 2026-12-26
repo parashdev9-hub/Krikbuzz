@@ -51,12 +51,33 @@ function getBallPill(ball: BallEvent): { label: string; classes: string } {
   };
 }
 
+function isMeaningfulSummary(summary: InningsSummary): boolean {
+  const nonEmptyBullets = summary.bullets.map((b) => b.trim()).filter(Boolean);
+  if (nonEmptyBullets.length === 0) return false;
+
+  const joined = nonEmptyBullets.join(' ');
+  const isAllZeroPlaceholder =
+    joined.includes('0/0 in 0.0 overs') &&
+    joined.includes('scored 0 (0 balls') &&
+    joined.includes('0 wicket(s) for 0 runs');
+
+  return !isAllZeroPlaceholder;
+}
+
 export function CommentaryTab({ balls, scoreboard, inningsSummaries }: Props) {
   const [scorecardOpen, setScorecardOpen] = useState(true);
   const recentBalls = [...balls].reverse().slice(0, 40);
-  const visibleSummaries = [...inningsSummaries]
-  .filter((s) => s.bullets.some((b) => b.trim().length > 0))
-  .sort((a, b) => a.innings - b.innings);
+
+  // Deduplicate by innings (preferring later entries) and hide unstarted zeroed summaries
+  const dedupedByInnings = new Map<number, InningsSummary>();
+  for (const summary of inningsSummaries) {
+    if (isMeaningfulSummary(summary)) {
+      dedupedByInnings.set(summary.innings, summary);
+    }
+  }
+  const visibleSummaries = Array.from(dedupedByInnings.values()).sort(
+    (a, b) => a.innings - b.innings
+  );
 
   return (
     <div className="space-y-3">
