@@ -1,8 +1,7 @@
-<<<<<<< HEAD
-# Krikbuzz
-Real-time cricket match centre with replay-safe WebSockets, PostgreSQL/Redis telemetry, Gemini AI commentary &amp; moderation, over predictions, and an offline PWA.
-=======
+
 # Krikbuzz Live — Real-Time Cricket Match Centre
+Real-time cricket match centre with replay-safe WebSockets, PostgreSQL/Redis telemetry, Gemini AI commentary &amp; moderation, over predictions, and an offline PWA.
+
 
 Full-stack real-time cricket broadcast platform built with **TypeScript, Node.js, Express, native `ws`, PostgreSQL (Drizzle ORM), Redis (`ioredis`), Next.js App Router, Tailwind CSS, and Gemini 2.5 Flash**.
 
